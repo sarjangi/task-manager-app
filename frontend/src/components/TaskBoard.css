@@ -1,0 +1,243 @@
+.task-board {
+  width: 100%;
+  padding: 24px;
+}
+
+.task-board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.task-board-title-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.task-board-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.task-board-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Tablet landscape - 2 columns */
+@media (max-width: 1200px) {
+  .task-board-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet portrait - single column */
+@media (max-width: 1024px) {
+  .task-board-columns {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Tablet responsive */
+@media (max-width: 768px) {
+  .task-board {
+    padding: 16px;
+  }
+
+  .task-board-header {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    gap: 12px;
+  }
+
+  .task-board-title-row {
+    gap: 12px;
+  }
+
+  .task-board-header h2 {
+    font-size: 18px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .task-board-loading,
+  .task-board-error {
+    padding: 32px 16px;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .task-board {
+    padding: 12px 8px;
+  }
+
+  .task-board-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .task-board-title-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .task-board-header h2 {
+    font-size: 16px;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions .btn-primary,
+  .header-actions .btn-secondary {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .task-board-columns {
+    gap: 12px;
+  }
+
+  .task-board-loading,
+  .task-board-error {
+    padding: 24px 12px;
+  }
+}
+
+.task-board-loading,
+.task-board-error {
+  text-align: center;
+  padding: 48px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-subtle);
+}
+
+.task-board-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border-default);
+  border-top: 2px solid var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.task-board-loading p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.task-board-error p {
+  color: var(--accent-danger);
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.task-board-error button {
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.modal-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}

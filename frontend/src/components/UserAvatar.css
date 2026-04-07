@@ -1,0 +1,96 @@
+.user-avatar-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.user-avatar-img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-avatar-initials {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Online status dot */
+.online-status-dot {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--bg-elevated);
+}
+
+.online-status-dot.online {
+  background: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+}
+
+.online-status-dot.offline {
+  background: #6b7280;
+}
+
+/* Size variants */
+.size-xs .online-status-dot {
+  width: 6px;
+  height: 6px;
+  bottom: -1px;
+  right: -1px;
+}
+
+.size-sm .online-status-dot {
+  width: 8px;
+  height: 8px;
+  bottom: -1px;
+  right: -1px;
+}
+
+.size-md .online-status-dot {
+  width: 10px;
+  height: 10px;
+  bottom: 0;
+  right: 0;
+}
+
+.size-lg .online-status-dot {
+  width: 12px;
+  height: 12px;
+  bottom: 1px;
+  right: 1px;
+}
+
+/* Stacked avatars (for groups) */
+.avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-stack .user-avatar-wrapper {
+  margin-left: -8px;
+  border: 2px solid var(--bg-elevated);
+  border-radius: 50%;
+}
+
+.avatar-stack .user-avatar-wrapper:first-child {
+  margin-left: 0;
+}
+
+.avatar-stack-count {
+  margin-left: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}

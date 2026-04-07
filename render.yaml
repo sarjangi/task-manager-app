@@ -1,0 +1,62 @@
+# Task Manager Deployment Configuration for Render
+# MongoDB: Use MongoDB Atlas (external - free tier available)
+# Redis: Render managed Redis service
+
+services:
+  # Backend API Service with Socket.IO
+  - type: web
+    name: task-manager-app-backend
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      # Server Configuration
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      
+      # MongoDB Atlas - Add manually in Render dashboard
+      # Get connection string from MongoDB Atlas (free M0 cluster)
+      - key: MONGODB_URI
+        sync: false
+      
+      # Redis - Auto-populated from Render Redis service
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: task-manager-app-redis
+          property: connectionString
+      
+      # JWT Secrets - Auto-generated, secure
+      - key: JWT_SECRET
+        generateValue: true
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 7d
+      
+      # CORS - Update with your frontend URL
+      - key: CORS_ORIGIN
+        value: https://task-manager-app.vercel.app
+      
+      # Socket.IO Configuration
+      - key: SOCKET_IO_PING_INTERVAL
+        value: 25000
+      - key: SOCKET_IO_PING_TIMEOUT
+        value: 20000
+
+  # Redis Instance for Socket.IO adapter & caching
+  - type: redis
+    name: task-manager-app-redis
+    plan: free
+    region: oregon
+    maxmemoryPolicy: allkeys-lru

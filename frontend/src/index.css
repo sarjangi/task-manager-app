@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Neutral palette - Linear/Notion inspired */
+  --bg-primary: #0d0d0d;
+  --bg-secondary: #161616;
+  --bg-tertiary: #1c1c1c;
+  --bg-elevated: #232323;
+  --bg-hover: #2a2a2a;
+  
+  /* Text colors */
+  --text-primary: #f5f5f5;
+  --text-secondary: #a1a1a1;
+  --text-tertiary: #6b6b6b;
+  --text-muted: #4a4a4a;
+  
+  /* Accent colors */
+  --accent-primary: #8b5cf6;
+  --accent-primary-hover: #7c3aed;
+  --accent-secondary: #6366f1;
+  --accent-success: #22c55e;
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+  
+  /* Pastel column colors - Dark mode (lighter) */
+  --column-todo-bg: rgba(100, 116, 139, 0.1);
+  --column-todo-border: rgba(100, 116, 139, 0.25);
+  --column-todo-header: rgba(100, 116, 139, 0.18);
+  --column-todo-accent: #64748b;
+  
+  --column-progress-bg: rgba(96, 165, 250, 0.06);
+  --column-progress-border: rgba(96, 165, 250, 0.15);
+  --column-progress-header: rgba(96, 165, 250, 0.12);
+  --column-progress-accent: #60a5fa;
+  
+  --column-done-bg: rgba(52, 211, 153, 0.06);
+  --column-done-border: rgba(52, 211, 153, 0.15);
+  --column-done-header: rgba(52, 211, 153, 0.12);
+  --column-done-accent: #34d399;
+  
+  /* Borders */
+  --border-subtle: #2a2a2a;
+  --border-default: #333333;
+  --border-strong: #444444;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  
+  /* Transitions */
+  --transition-fast: 0.1s ease;
+  --transition-normal: 0.2s ease;
+}
+
+/* Light mode override */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #f1f5f9;
+    --bg-elevated: #ffffff;
+    --bg-hover: #e2e8f0;
+    
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-tertiary: #64748b;
+    --text-muted: #94a3b8;
+    
+    --border-subtle: #e2e8f0;
+    --border-default: #cbd5e1;
+    --border-strong: #94a3b8;
+    
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    
+    /* Pastel column colors - Light mode (lighter) */
+    --column-todo-bg: #f1f5f9;
+    --column-todo-border: #cbd5e1;
+    --column-todo-header: #e2e8f0;
+    --column-todo-accent: #475569;
+    
+    --column-progress-bg: #eff6ff;
+    --column-progress-border: #bfdbfe;
+    --column-progress-header: #dbeafe;
+    --column-progress-accent: #3b82f6;
+    
+    --column-done-bg: #ecfdf5;
+    --column-done-border: #a7f3d0;
+    --column-done-header: #d1fae5;
+    --column-done-accent: #10b981;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Button reset */
+button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Input reset */
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-primary);
+  color: white;
+}
