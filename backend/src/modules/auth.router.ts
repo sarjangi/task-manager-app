@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 
-import { User } from '../models/User';
+import { User } from '../models/User.js';
 import { generateAccessToken, authenticate } from '../common/middleware/auth.js';
 import { authLimiter, signupLimiter, generalLimiter } from '../common/middleware/rate-limit.js';
 import { validateBody } from '../common/middleware/validate.js';

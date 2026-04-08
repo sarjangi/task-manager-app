@@ -1,4 +1,4 @@
-import Redis from 'ioredis';
+import { Redis } from 'ioredis';
 import { env } from './env.js';
 
 let redisClient: Redis | null = null;
@@ -8,28 +8,29 @@ export function createRedisClient(): Redis {
     return redisClient;
   }
 
-  redisClient = new Redis(env.REDIS_URL, {
+  const client = new Redis(env.REDIS_URL, {
     maxRetriesPerRequest: 3,
     enableReadyCheck: true,
-    retryStrategy(times) {
+    retryStrategy(times: number) {
       const delay = Math.min(times * 50, 2000);
       return delay;
     },
   });
 
-  redisClient.on('connect', () => {
+  client.on('connect', () => {
     console.log('✅ Redis connected successfully');
   });
 
-  redisClient.on('error', (err) => {
+  client.on('error', (err: Error) => {
     console.error('❌ Redis connection error:', err);
   });
 
-  redisClient.on('reconnecting', () => {
+  client.on('reconnecting', () => {
     console.log('⚠️  Redis reconnecting...');
   });
 
-  return redisClient;
+  redisClient = client;
+  return client;
 }
 
 export function getRedisClient(): Redis {

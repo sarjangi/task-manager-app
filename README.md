@@ -131,12 +131,12 @@ task-manager/
 │   ├── src/
 │   │   ├── components/      # React components
 │   │   ├── contexts/        # Auth & Workspace contexts
-│   │   ├── hooks/           # Custom React hooks
 │   │   ├── lib/             # API client, utilities
 │   │   └── types/           # TypeScript definitions
 │   └── vercel.json          # Vercel deployment config
 │
 ├── render.yaml              # Render Blueprint deployment
+├── .github/workflows/       # CI validation workflows
 ├── DEPLOY.md                # Deployment guide
 └── README.md                # This file
 ```
@@ -226,11 +226,25 @@ See [DEPLOY.md](DEPLOY.md) for complete deployment instructions.
 
 ```bash
 # Backend tests
-cd backend && npm test
+cd backend
+if find src -type f \( -name '*.test.ts' -o -name '*.spec.ts' \) | grep -q .; then npm test; else echo "No backend tests yet"; fi
+
+# Backend type check
+cd backend && npm run lint
 
 # Frontend type check
 cd frontend && npm run lint
+
+# Frontend production build
+cd frontend && npm run build
 ```
+
+## CI/CD
+
+- GitHub Actions validates backend install, type-checking, tests, and build on changes under `task-manager-app/backend`.
+- The backend test step is skipped automatically until test files are added under `task-manager-app/backend/src`.
+- GitHub Actions validates frontend install, linting, and production build on changes under `task-manager-app/frontend`.
+- Workflow file: `.github/workflows/ci.yml`
 
 ## License
 

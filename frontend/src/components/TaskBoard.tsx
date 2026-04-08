@@ -152,7 +152,6 @@ const TaskBoard: React.FC<TaskBoardProps> = ({ projectId, socket }) => {
       socket.off('user:joined');
       socket.off('user:left');
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [socket]);
 
   // Memoize task grouping to prevent unnecessary recalculations

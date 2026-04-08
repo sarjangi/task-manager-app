@@ -31,7 +31,7 @@ export default function TaskComments({ taskId, socket, currentUserId }: TaskComm
         const data = await taskApi.getComments(taskId);
         setComments(data);
         setError(null);
-      } catch (err: unknown) {
+      } catch {
         setError('Failed to load comments');
       } finally {
         setLoading(false);

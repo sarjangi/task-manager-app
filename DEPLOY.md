@@ -26,6 +26,25 @@ Complete guide to deploy the Task Manager App with MongoDB Atlas, Render, and Ve
 - **Render Account** - [render.com](https://render.com) (free)
 - **Vercel Account** - [vercel.com](https://vercel.com) (free)
 
+## Pre-Deployment Validation
+
+Run the same checks locally that CI runs in `.github/workflows/ci.yml`:
+
+```bash
+# Backend
+cd backend
+npm ci
+npm run lint
+if find src -type f \( -name '*.test.ts' -o -name '*.spec.ts' \) | grep -q .; then npm test; else echo "No backend tests yet"; fi
+npm run build
+
+# Frontend
+cd ../frontend
+npm ci
+npm run lint
+npm run build
+```
+
 ---
 
 ## Step 1: MongoDB Atlas Setup
